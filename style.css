@@ -14,11 +14,12 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* 画面の右側だけに配置 */
+/* 画面の中央に配置 */
 .right-pane {
-  width: 50%;
-  margin-left: auto;
-  padding: 36px 40px 100px 24px;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 60px 24px 100px;
 }
 
 .archive-section {
