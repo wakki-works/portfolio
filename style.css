@@ -20,10 +20,10 @@ body {
   width: 100%;
   max-width: 760px;
   margin: 0 auto;
-  padding: 72px 24px 120px;
+  padding: 72px 24px 100px;
 }
 
-/* メインタイトル（80px / Italiana） */
+/* メインタイトル（80px / Copperplate 太字） */
 .site-header {
   margin-bottom: 56px;
 }
@@ -78,6 +78,23 @@ body {
   text-align: right;
 }
 
+/* フッター（Instagramアイコン） */
+.site-footer {
+  margin-top: 56px;
+  display: flex;
+  align-items: center;
+}
+
+.social-link {
+  display: inline-flex;
+  color: #111111;
+  transition: opacity 0.2s ease;
+}
+
+.social-link:hover {
+  opacity: 0.5;
+}
+
 /* スマホ表示調整 */
 @media (max-width: 768px) {
   .right-pane {
@@ -105,5 +122,9 @@ body {
   .col-area,
   .col-cat {
     display: none;
+  }
+
+  .site-footer {
+    margin-top: 40px;
   }
 }
