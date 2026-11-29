@@ -38,7 +38,7 @@ body {
   color: #111111;
 }
 
-/* カテゴリー見出し（40px / Italiana / 左寄せ） */
+/* カテゴリー見出し（30px / Italiana / 左寄せ） */
 .section-label {
   font-family: "Italiana", serif;
   font-size: 30px;
@@ -55,7 +55,7 @@ body {
   border-top: 1px solid #eeeeee;
 }
 
-/* 1行の横並びレイアウト（4列：番号・タイトル・Category・here） */
+/* 1行の横並びレイアウト（4列：番号・タイトル・Category・⌵） */
 .item-row {
   display: grid;
   grid-template-columns: 45px 2.5fr 1.5fr 56px;
@@ -127,5 +127,105 @@ body {
 
   .site-footer {
     margin-top: 40px;
+  }
+}
+
+/* yuthanan.com風のポップアップ（ライトボックス） */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(255, 255, 255, 0.97);
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px 32px;
+  z-index: 1000;
+}
+
+.lightbox.is-open {
+  display: flex;
+}
+
+.lightbox-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  color: #111111;
+}
+
+.lightbox-close {
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 14px;
+  color: #555555;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.lightbox-close:hover {
+  opacity: 0.5;
+}
+
+.lightbox-body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-height: 0;
+  padding: 16px 0;
+}
+
+.lightbox-body img {
+  max-width: 82vw;
+  max-height: 76vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 18px;
+  color: #555555;
+  cursor: pointer;
+  padding: 12px;
+  transition: opacity 0.2s ease;
+}
+
+.lightbox-nav:hover {
+  opacity: 0.5;
+}
+
+.lightbox-nav.prev {
+  left: 0;
+}
+
+.lightbox-nav.next {
+  right: 0;
+}
+
+.lightbox-counter {
+  text-align: center;
+  font-size: 13px;
+  color: #555555;
+  min-height: 20px;
+}
+
+@media (max-width: 768px) {
+  .lightbox {
+    padding: 20px;
+  }
+
+  .lightbox-body img {
+    max-width: 90vw;
+    max-height: 72vh;
   }
 }
