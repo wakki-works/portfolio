@@ -41,7 +41,7 @@ body {
 /* カテゴリー見出し（40px / Italiana / 左寄せ） */
 .section-label {
   font-family: "Italiana", serif;
-  font-size: 35px;
+  font-size: 30px;
   font-weight: 400;
   line-height: 1.2;
   letter-spacing: 0.01em;
