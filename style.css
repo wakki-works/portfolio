@@ -7,7 +7,7 @@
 body {
   background-color: #ffffff;
   color: #111111;
-  font-family: "Italiana", "Noto Sans JP", serif;
+  font-family: "GT America", "Inter", "Noto Sans JP", sans-serif;
   font-size: 12px;
   font-weight: 400;
   line-height: 1.5;
@@ -30,7 +30,7 @@ body {
 
 .site-title {
   font-family: "Italiana", serif;
-  font-size: 80px;
+  font-size: 70px;
   font-weight: 400;
   line-height: 1.05;
   letter-spacing: 0.01em;
