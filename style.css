@@ -29,11 +29,11 @@ body {
 }
 
 .site-title {
-  font-family: "Italiana", serif;
+  font-family: "Copperplate", "Copperplate Gothic Bold", "Cinzel", serif;
   font-size: 80px;
-  font-weight: 400;
+  font-weight: 700;
   line-height: 1.05;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.03em;
   color: #111111;
 }
 
