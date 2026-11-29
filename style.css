@@ -1,0 +1,82 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #ffffff;
+  color: #111111;
+  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 画面の右側だけに配置 */
+.right-pane {
+  width: 50%;
+  margin-left: auto;
+  padding: 36px 40px 100px 24px;
+}
+
+.archive-section {
+  margin-bottom: 64px;
+}
+
+.section-label {
+  font-size: 12px;
+  font-weight: 400;
+  color: #777777;
+  margin-bottom: 16px;
+}
+
+/* リスト全体 */
+.archive-list {
+  border-top: 1px solid #eeeeee;
+}
+
+/* 1行の横並びレイアウト */
+.item-row {
+  display: grid;
+  grid-template-columns: 36px 2.2fr 1.3fr 1.3fr 48px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #eeeeee;
+  transition: opacity 0.2s ease;
+}
+
+.item-row:hover {
+  opacity: 0.5;
+}
+
+.col-num,
+.col-area,
+.col-cat,
+.col-more {
+  color: #666666;
+}
+
+.col-more {
+  text-align: right;
+}
+
+/* スマホ表示時は全幅に調整 */
+@media (max-width: 900px) {
+  .right-pane {
+    width: 100%;
+    margin-left: 0;
+    padding: 24px 20px 80px;
+  }
+
+  .item-row {
+    grid-template-columns: 32px 1fr 48px;
+    gap: 8px;
+  }
+
+  .col-area,
+  .col-cat {
+    display: none;
+  }
+}
