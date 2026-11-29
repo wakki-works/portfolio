@@ -23,9 +23,10 @@ body {
   padding: 72px 24px 100px;
 }
 
-/* メインタイトル（80px / Copperplate 太字） */
+/* メインタイトル（80px / Copperplate 太字 / 中央揃え） */
 .site-header {
   margin-bottom: 56px;
+  text-align: center;
 }
 
 .site-title {
@@ -37,7 +38,7 @@ body {
   color: #111111;
 }
 
-/* カテゴリー見出し（40px / Italiana） */
+/* カテゴリー見出し（40px / Italiana / 中央揃え） */
 .section-label {
   font-family: "Italiana", serif;
   font-size: 40px;
@@ -46,6 +47,7 @@ body {
   letter-spacing: 0.01em;
   color: #111111;
   margin-bottom: 24px;
+  text-align: center;
 }
 
 /* リスト全体 */
@@ -78,10 +80,11 @@ body {
   text-align: right;
 }
 
-/* フッター（Instagramアイコン） */
+/* フッター（Instagramアイコン / 中央揃え） */
 .site-footer {
   margin-top: 56px;
   display: flex;
+  justify-content: center;
   align-items: center;
 }
 
