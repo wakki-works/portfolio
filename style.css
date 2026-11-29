@@ -7,14 +7,15 @@
 body {
   background-color: #ffffff;
   color: #111111;
-  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
+  font-family: "GT America", "Inter", "Noto Sans JP", sans-serif;
   font-size: 12px;
+  font-weight: 400;
   line-height: 1.5;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
   -webkit-font-smoothing: antialiased;
 }
 
-/* 画面の中に配置 */
+/* 画面の中央にバランスよく配置 */
 .right-pane {
   width: 100%;
   max-width: 760px;
@@ -63,12 +64,10 @@ body {
   text-align: right;
 }
 
-/* スマホ表示時は全幅に調整 */
-@media (max-width: 900px) {
+/* スマホ表示調整 */
+@media (max-width: 768px) {
   .right-pane {
-    width: 100%;
-    margin-left: 0;
-    padding: 24px 20px 80px;
+    padding: 32px 20px 80px;
   }
 
   .item-row {
