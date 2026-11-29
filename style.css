@@ -45,7 +45,7 @@ body {
   font-weight: 400;
   line-height: 1.2;
   letter-spacing: 0.01em;
-  color: #111111;
+  color: #555555;
   margin-bottom: 24px;
   text-align: left;
 }
@@ -58,7 +58,7 @@ body {
 /* 1行の横並びレイアウト */
 .item-row {
   display: grid;
-  grid-template-columns: 40px 2.2fr 1.3fr 1.3fr 56px;
+  grid-template-columns: 45px 2.2fr 1.3fr 1.3fr 56px;
   align-items: center;
   padding: 13px 0;
   border-bottom: 1px solid #eeeeee;
@@ -90,7 +90,7 @@ body {
 
 .social-link {
   display: inline-flex;
-  color: #111111;
+  color: #555555;
   transition: opacity 0.2s ease;
 }
 
