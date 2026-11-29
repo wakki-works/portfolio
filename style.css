@@ -14,7 +14,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* 画面の中央に配置 */
+/* 画面の中に配置 */
 .right-pane {
   width: 100%;
   max-width: 760px;
