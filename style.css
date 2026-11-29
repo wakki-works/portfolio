@@ -15,23 +15,35 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* 画面の中央にバランスよく配置 */
+/* 画面の中央に配置 */
 .right-pane {
   width: 100%;
   max-width: 760px;
   margin: 0 auto;
-  padding: 60px 24px 100px;
+  padding: 72px 24px 120px;
 }
 
-.archive-section {
-  margin-bottom: 64px;
+/* メインタイトル（80px） */
+.site-header {
+  margin-bottom: 56px;
 }
 
-.section-label {
-  font-size: 12px;
+.site-title {
+  font-size: 80px;
   font-weight: 400;
-  color: #777777;
-  margin-bottom: 16px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #111111;
+}
+
+/* カテゴリー見出し（40px） */
+.section-label {
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: #111111;
+  margin-bottom: 24px;
 }
 
 /* リスト全体 */
@@ -44,7 +56,7 @@ body {
   display: grid;
   grid-template-columns: 36px 2.2fr 1.3fr 1.3fr 48px;
   align-items: center;
-  padding: 10px 0;
+  padding: 12px 0;
   border-bottom: 1px solid #eeeeee;
   transition: opacity 0.2s ease;
 }
@@ -67,7 +79,20 @@ body {
 /* スマホ表示調整 */
 @media (max-width: 768px) {
   .right-pane {
-    padding: 32px 20px 80px;
+    padding: 40px 20px 80px;
+  }
+
+  .site-header {
+    margin-bottom: 40px;
+  }
+
+  .site-title {
+    font-size: 48px;
+  }
+
+  .section-label {
+    font-size: 28px;
+    margin-bottom: 16px;
   }
 
   .item-row {
