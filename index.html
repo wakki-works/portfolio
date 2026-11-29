@@ -14,80 +14,81 @@
 
   <main class="right-pane">
 
-    <!-- メインタイトル（80px / Copperplate 太字） -->
+    <!-- メインタイトル（80px / Copperplate 太字 / 中央揃え） -->
     <header class="site-header">
       <h1 class="site-title">wakki works</h1>
     </header>
 
-    <!-- Photography（40px / Italiana）＆ 01〜10リスト -->
+    <!-- Archive（30px / Italiana / 左寄せ）＆ 01〜10リスト -->
     <section class="archive-section">
       <h2 class="section-label">Archive</h2>
 
       <div class="archive-list">
-        <div class="item-row">
+        <!-- 01（写真あり：クリックでポップアップ表示） -->
+        <div class="item-row" data-title="Project 01" data-images="01-1.jpg, 01-2.jpg">
           <span class="col-num">01</span>
           <span class="col-title">Project 01</span>
           <span class="col-cat">Category</span>
           <span class="col-more">⌵</span>
         </div>
 
-        <div class="item-row">
+        <div class="item-row" data-title="Project 02" data-images="">
           <span class="col-num">02</span>
           <span class="col-title">Project 02</span>
           <span class="col-cat">Category</span>
           <span class="col-more">⌵</span>
         </div>
 
-        <div class="item-row">
+        <div class="item-row" data-title="Project 03" data-images="">
           <span class="col-num">03</span>
           <span class="col-title">Project 03</span>
           <span class="col-cat">Category</span>
           <span class="col-more">⌵</span>
         </div>
 
-        <div class="item-row">
+        <div class="item-row" data-title="Project 04" data-images="">
           <span class="col-num">04</span>
           <span class="col-title">Project 04</span>
           <span class="col-cat">Category</span>
           <span class="col-more">⌵</span>
         </div>
 
-        <div class="item-row">
+        <div class="item-row" data-title="Project 05" data-images="">
           <span class="col-num">05</span>
           <span class="col-title">Project 05</span>
           <span class="col-cat">Category</span>
           <span class="col-more">⌵</span>
         </div>
 
-        <div class="item-row">
+        <div class="item-row" data-title="Project 06" data-images="">
           <span class="col-num">06</span>
           <span class="col-title">Project 06</span>
           <span class="col-cat">Category</span>
           <span class="col-more">⌵</span>
         </div>
 
-        <div class="item-row">
+        <div class="item-row" data-title="Project 07" data-images="">
           <span class="col-num">07</span>
           <span class="col-title">Project 07</span>
           <span class="col-cat">Category</span>
           <span class="col-more">⌵</span>
         </div>
 
-        <div class="item-row">
+        <div class="item-row" data-title="Project 08" data-images="">
           <span class="col-num">08</span>
           <span class="col-title">Project 08</span>
           <span class="col-cat">Category</span>
           <span class="col-more">⌵</span>
         </div>
 
-        <div class="item-row">
+        <div class="item-row" data-title="Project 09" data-images="">
           <span class="col-num">09</span>
           <span class="col-title">Project 09</span>
           <span class="col-cat">Category</span>
           <span class="col-more">⌵</span>
         </div>
 
-        <div class="item-row">
+        <div class="item-row" data-title="Project 10" data-images="">
           <span class="col-num">10</span>
           <span class="col-title">Project 10</span>
           <span class="col-cat">Category</span>
@@ -108,6 +109,103 @@
     </footer>
 
   </main>
+
+  <!-- yuthanan.com風のポップアップ（ライトボックス） -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox-header">
+      <span class="lightbox-caption" id="lightbox-caption"></span>
+      <button type="button" class="lightbox-close" id="lightbox-close">(Close)</button>
+    </div>
+
+    <div class="lightbox-body">
+      <button type="button" class="lightbox-nav prev" id="lightbox-prev" aria-label="Previous">←</button>
+      <img src="" alt="" id="lightbox-img">
+      <button type="button" class="lightbox-nav next" id="lightbox-next" aria-label="Next">→</button>
+    </div>
+
+    <div class="lightbox-counter" id="lightbox-counter"></div>
+  </div>
+
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const lightboxCounter = document.getElementById('lightbox-counter');
+    const prevBtn = document.getElementById('lightbox-prev');
+    const nextBtn = document.getElementById('lightbox-next');
+    const closeBtn = document.getElementById('lightbox-close');
+
+    let currentImages = [];
+    let currentIndex = 0;
+
+    function updateLightbox() {
+      lightboxImg.src = currentImages[currentIndex];
+      if (currentImages.length > 1) {
+        lightboxCounter.textContent = `${String(currentIndex + 1).padStart(2, '0')} / ${String(currentImages.length).padStart(2, '0')}`;
+        prevBtn.style.display = 'block';
+        nextBtn.style.display = 'block';
+      } else {
+        lightboxCounter.textContent = '';
+        prevBtn.style.display = 'none';
+        nextBtn.style.display = 'none';
+      }
+    }
+
+    document.querySelectorAll('.item-row').forEach(row => {
+      const raw = row.dataset.images || '';
+      const images = raw.split(',').map(s => s.trim()).filter(Boolean);
+      if (images.length === 0) return;
+
+      row.style.cursor = 'pointer';
+      row.addEventListener('click', () => {
+        currentImages = images;
+        currentIndex = 0;
+        lightboxCaption.textContent = row.dataset.title || '';
+        updateLightbox();
+        lightbox.classList.add('is-open');
+        lightbox.setAttribute('aria-hidden', 'false');
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove('is-open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      lightboxImg.src = '';
+    }
+
+    closeBtn.addEventListener('click', closeLightbox);
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox || e.target.classList.contains('lightbox-body')) {
+        closeLightbox();
+      }
+    });
+
+    prevBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length;
+      updateLightbox();
+    });
+
+    nextBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      currentIndex = (currentIndex + 1) % currentImages.length;
+      updateLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('is-open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft' && currentImages.length > 1) {
+        currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length;
+        updateLightbox();
+      }
+      if (e.key === 'ArrowRight' && currentImages.length > 1) {
+        currentIndex = (currentIndex + 1) % currentImages.length;
+        updateLightbox();
+      }
+    });
+  </script>
 
 </body>
 </html>
