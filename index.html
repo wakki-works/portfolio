@@ -19,16 +19,16 @@
       <h1 class="site-title">wakki works</h1>
     </header>
 
-    <!-- Photo（30px / Italiana / 左寄せ）＆ 01〜10リスト -->
+    <!-- Archive（30px / Italiana / 左寄せ）＆ 01〜10リスト -->
     <section class="archive-section">
       <h2 class="section-label">Archive</h2>
 
       <div class="archive-list">
-        <!-- 01（ "akamaの写真たち） -->
+        <!-- 01（複数枚載せる場合は "01-1.JPG, 01-2.JPG, 01-3.JPG" のようにカンマ区切り） -->
         <div class="item-group">
-          <div class="item-row" data-images="AKAMA_01.JPG, AKAMA_02.JPG, AKAMA_03.JPG, AKAMA_04.JPG, AKAMA_05.JPG, AKAMA_06.JPG, AKAMA_07.JPG, AKAMA_08.JPG, AKAMA_09.JPG,">
+          <div class="item-row" data-images="01-1.JPG">
             <span class="col-num">01</span>
-            <span class="col-title">AKAMA</span>
+            <span class="col-title">Project 01</span>
             <span class="col-cat">Category</span>
             <span class="col-more">⌵</span>
           </div>
@@ -140,7 +140,43 @@
 
   </main>
 
+  <!-- 写真タップ時のフルサイズ拡大ビュー -->
+  <div class="photo-viewer" id="photo-viewer" aria-hidden="true">
+    <button type="button" class="photo-viewer-close" id="photo-viewer-close" aria-label="Close">×</button>
+    <img src="" alt="" id="photo-viewer-img">
+  </div>
+
   <script>
+    const photoViewer = document.getElementById('photo-viewer');
+    const photoViewerImg = document.getElementById('photo-viewer-img');
+    const photoViewerClose = document.getElementById('photo-viewer-close');
+
+    function openPhotoViewer(src) {
+      photoViewerImg.src = src;
+      photoViewer.classList.add('is-open');
+      photoViewer.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePhotoViewer() {
+      photoViewer.classList.remove('is-open');
+      photoViewer.setAttribute('aria-hidden', 'true');
+      photoViewerImg.src = '';
+      document.body.style.overflow = '';
+    }
+
+    photoViewerClose.addEventListener('click', closePhotoViewer);
+    photoViewer.addEventListener('click', (e) => {
+      if (e.target === photoViewer || e.target === photoViewerImg) {
+        closePhotoViewer();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && photoViewer.classList.contains('is-open')) {
+        closePhotoViewer();
+      }
+    });
+
     document.querySelectorAll('.item-row').forEach(row => {
       const raw = row.dataset.images || '';
       const images = raw.split(',').map(s => s.trim()).filter(Boolean);
@@ -158,13 +194,31 @@
         }
 
         if (!gallery.hasChildNodes()) {
-          images.forEach(src => {
+          const track = document.createElement('div');
+          track.className = 'gallery-track';
+
+          let loopImages = [...images];
+          while (loopImages.length < 4) {
+            loopImages = loopImages.concat(images);
+          }
+          const fullList = loopImages.concat(loopImages);
+
+          fullList.forEach(src => {
             const img = document.createElement('img');
             img.src = src;
             img.alt = '';
-            img.loading = 'lazy';
-            gallery.appendChild(img);
+            // 写真をタップ（クリック）したらフルサイズ拡大表示を開く
+            img.addEventListener('click', (e) => {
+              e.stopPropagation();
+              openPhotoViewer(src);
+            });
+            track.appendChild(img);
           });
+
+          const duration = loopImages.length * 5;
+          track.style.animationDuration = `${duration}s`;
+
+          gallery.appendChild(track);
         }
 
         group.classList.add('is-open');
