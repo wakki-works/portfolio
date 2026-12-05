@@ -21,14 +21,14 @@
 
     <!-- Archive（30px / Italiana / 左寄せ）＆ 01〜10リスト -->
     <section class="archive-section">
-      <h2 class="section-label">Photo</h2>
+      <h2 class="section-label">Archive</h2>
 
       <div class="archive-list">
-        <!-- 01（AKAMAの写真） -->
+        <!-- 01（複数枚載せる場合は "01-1.JPG, 01-2.JPG, 01-3.JPG" のようにカンマ区切り） -->
         <div class="item-group">
-          <div class="item-row" data-images="AKAMA_01.JPG,AKAMA_02.JPG, AKAMA_03.JPG, AKAMA_04.JPG, AKAMA_05.JPG, AKAMA_06.JPG, AKAMA_07.JPG, AKAMA_08.JPG, AKAMA_09.JPG">
+          <div class="item-row" data-images="01-1.JPG">
             <span class="col-num">01</span>
-            <span class="col-title">AKAMA</span>
+            <span class="col-title">Project 01</span>
             <span class="col-cat">Category</span>
             <span class="col-more">⌵</span>
           </div>
@@ -127,6 +127,23 @@
       </div>
     </section>
 
+    <!-- YouTube（クリックすると下に動画プレイヤーが開いて再生できる） -->
+    <section class="archive-section youtube-section">
+      <h2 class="section-label">YouTube</h2>
+
+      <div class="archive-list">
+        <div class="item-group">
+          <div class="item-row" data-youtube="https://youtu.be/CiJGQNbLK-I">
+            <span class="col-num">01</span>
+            <span class="col-title">Title</span>
+            <span class="col-cat">URL</span>
+            <span class="col-more">⌵</span>
+          </div>
+          <div class="item-video"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- フッター（Instagramアイコンリンク） -->
     <footer class="site-footer">
       <a href="https://www.instagram.com/he_is_wakki/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-link">
@@ -177,7 +194,8 @@
       }
     });
 
-    document.querySelectorAll('.item-row').forEach(row => {
+    // 写真ギャラリーの開閉＆自動スライド
+    document.querySelectorAll('.item-row[data-images]').forEach(row => {
       const raw = row.dataset.images || '';
       const images = raw.split(',').map(s => s.trim()).filter(Boolean);
       if (images.length === 0) return;
@@ -207,7 +225,6 @@
             const img = document.createElement('img');
             img.src = src;
             img.alt = '';
-            // 写真をタップ（クリック）したらフルサイズ拡大表示を開く
             img.addEventListener('click', (e) => {
               e.stopPropagation();
               openPhotoViewer(src);
@@ -215,12 +232,52 @@
             track.appendChild(img);
           });
 
-          const duration = loopImages.length * 15;
+          const duration = loopImages.length * 10;
           track.style.animationDuration = `${duration}s`;
 
           gallery.appendChild(track);
         }
 
+        group.classList.add('is-open');
+      });
+    });
+
+    // YouTube動画のURLから動画IDを取り出す関数
+    function extractYouTubeId(url) {
+      const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
+      return match ? match[1] : '';
+    }
+
+    // YouTube行の開閉＆動画プレイヤー埋め込み
+    document.querySelectorAll('.item-row[data-youtube]').forEach(row => {
+      const url = (row.dataset.youtube || '').trim();
+      const videoId = extractYouTubeId(url);
+      if (!videoId) return;
+
+      row.style.cursor = 'pointer';
+      row.addEventListener('click', () => {
+        const group = row.parentElement;
+        const videoBox = group.querySelector('.item-video');
+        const isOpen = group.classList.contains('is-open');
+
+        if (isOpen) {
+          group.classList.remove('is-open');
+          // 閉じたときに再生中の音声が止まるよう中身をリセット
+          videoBox.innerHTML = '';
+          return;
+        }
+
+        videoBox.innerHTML = `
+          <div class="video-wrapper">
+            <iframe
+              src="https://www.youtube.com/embed/${videoId}"
+              title="YouTube video player"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
+        `;
         group.classList.add('is-open');
       });
     });
