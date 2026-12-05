@@ -230,13 +230,12 @@ body {
   }
 }
 /* =========================================
-   アコーディオン展開＆横スクロールギャラリー
+   アコーディオン展開＆自動横スライドギャラリー
 ========================================= */
 .item-group {
   border-bottom: 1px solid #eaeaea;
 }
 
-/* もともと .item-row に下線がある場合に二重線になるのを防ぐ */
 .item-group .item-row {
   border-bottom: none;
 }
@@ -249,27 +248,97 @@ body {
 
 .item-gallery {
   display: none;
-  gap: 16px;
-  overflow-x: auto;
+  overflow: hidden;
   padding: 8px 0 28px;
-  scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch;
+  width: 100%;
 }
 
 .item-group.is-open .item-gallery {
-  display: flex;
+  display: block;
 }
 
-.item-gallery img {
-  height: 360px; /* PC表示時の写真の高さ（お好みで変更可） */
+.gallery-track {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  animation: autoSlide linear infinite;
+}
+
+.item-gallery:hover .gallery-track {
+  animation-play-state: paused;
+}
+
+.gallery-track img {
+  height: 360px;
   width: auto;
   flex-shrink: 0;
   object-fit: cover;
   display: block;
+  cursor: zoom-in;
+}
+
+@keyframes autoSlide {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* =========================================
+   写真タップ時のフルサイズ拡大ビュー
+========================================= */
+.photo-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(255, 255, 255, 0.96);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  cursor: zoom-out;
+}
+
+.photo-viewer.is-open {
+  display: flex;
+}
+
+.photo-viewer img {
+  max-width: 95vw;
+  max-height: 92vh;
+  width: auto;
+  height: auto;
+  object-fit: contain; /* 写真の縦横比を一切切り抜かず本来のサイズ比率で表示 */
+  display: block;
+}
+
+.photo-viewer-close {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  background: none;
+  border: none;
+  font-size: 28px;
+  font-weight: 300;
+  color: #111;
+  cursor: pointer;
+  line-height: 1;
+  padding: 8px;
 }
 
 @media (max-width: 768px) {
-  .item-gallery img {
-    height: 240px; /* スマホ表示時の写真の高さ */
+  .gallery-track img {
+    height: 240px;
+  }
+
+  .photo-viewer {
+    padding: 12px;
+  }
+
+  .photo-viewer img {
+    max-width: 96vw;
+    max-height: 88vh;
   }
 }
