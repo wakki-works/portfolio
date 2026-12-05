@@ -229,3 +229,47 @@ body {
     max-height: 72vh;
   }
 }
+/* =========================================
+   アコーディオン展開＆横スクロールギャラリー
+========================================= */
+.item-group {
+  border-bottom: 1px solid #eaeaea;
+}
+
+/* もともと .item-row に下線がある場合に二重線になるのを防ぐ */
+.item-group .item-row {
+  border-bottom: none;
+}
+
+.item-group.is-open .col-more {
+  display: inline-block;
+  transform: rotate(180deg);
+  transition: transform 0.25s ease;
+}
+
+.item-gallery {
+  display: none;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 8px 0 28px;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.item-group.is-open .item-gallery {
+  display: flex;
+}
+
+.item-gallery img {
+  height: 360px; /* PC表示時の写真の高さ（お好みで変更可） */
+  width: auto;
+  flex-shrink: 0;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .item-gallery img {
+    height: 240px; /* スマホ表示時の写真の高さ */
+  }
+}
