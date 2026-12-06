@@ -346,7 +346,13 @@ body {
    YouTubeセクション（アコーディオン再生）
 ========================================= */
 .youtube-section {
-  margin-top: 120px; /* Project 10 との隙間を 80px → 140px に広げました（もっと空けたい場合は 160px などに） */
+  margin-top: 100px; /* Project 10 との隙間を 80px → 140px に広げました（もっと空けたい場合は 160px などに） */
+}
+
+a.youtube-link {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
 }
 
 .item-video {
