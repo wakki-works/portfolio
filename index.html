@@ -196,7 +196,7 @@
             track.appendChild(img);
           });
 
-          const isMobile = window.innerWidth <= 768;
+          const isMobile = window.innerWidth <= 600;
           const speedPerImage = isMobile ? 7 : 15;
           const duration = loopImages.length * speedPerImage;
           track.style.animationDuration = `${duration}s`;
