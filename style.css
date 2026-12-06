@@ -1,3 +1,385 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #ffffff;
+  color: #111111;
+  font-family: "Italiana", "Noto Sans JP", serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 画面の中央に配置 */
+.right-pane {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 72px 24px 100px;
+}
+
+/* メインタイトル（80px / Copperplate 太字 / 中央揃え） */
+.site-header {
+  margin-bottom: 56px;
+  text-align: center;
+}
+
+.site-title {
+  font-family: "Copperplate", "Copperplate Gothic Bold", "Cinzel", serif;
+  font-size: 80px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.03em;
+  color: #111111;
+}
+
+/* カテゴリー見出し（30px / Italiana / 左寄せ） */
+.section-label {
+  font-family: "Italiana", serif;
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: #555555;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+/* リスト全体 */
+.archive-list {
+  border-top: 1px solid #eeeeee;
+}
+
+/* 1行の横並びレイアウト（4列：番号・タイトル・Category・⌵） */
+.item-row {
+  display: grid;
+  grid-template-columns: 45px 2.5fr 1.5fr 56px;
+  align-items: center;
+  padding: 13px 0;
+  border-bottom: 1px solid #eeeeee;
+  transition: opacity 0.2s ease;
+}
+
+.item-row:hover {
+  opacity: 0.5;
+}
+
+.col-num,
+.col-cat,
+.col-more {
+  color: #555555;
+}
+
+.col-more {
+  text-align: right;
+}
+
+/* フッター（Instagramアイコン / 中央揃え） */
+.site-footer {
+  margin-top: 56px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.social-link {
+  display: inline-flex;
+  color: #555555;
+  transition: opacity 0.2s ease;
+}
+
+.social-link:hover {
+  opacity: 0.5;
+}
+
+/* スマホ表示調整 */
+@media (max-width: 768px) {
+  .right-pane {
+    padding: 40px 20px 80px;
+  }
+
+  .site-header {
+    margin-bottom: 40px;
+  }
+
+  .site-title {
+    font-size: 48px;
+  }
+
+  .section-label {
+    font-size: 28px;
+    margin-bottom: 16px;
+  }
+
+  .item-row {
+    grid-template-columns: 36px 1fr 56px;
+    gap: 8px;
+  }
+
+  .col-cat {
+    display: none;
+  }
+
+  .site-footer {
+    margin-top: 40px;
+  }
+}
+
+/* yuthanan.com風のポップアップ（ライトボックス） */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(255, 255, 255, 0.97);
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px 32px;
+  z-index: 1000;
+}
+
+.lightbox.is-open {
+  display: flex;
+}
+
+.lightbox-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  color: #111111;
+}
+
+.lightbox-close {
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 14px;
+  color: #555555;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.lightbox-close:hover {
+  opacity: 0.5;
+}
+
+.lightbox-body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-height: 0;
+  padding: 16px 0;
+}
+
+.lightbox-body img {
+  max-width: 82vw;
+  max-height: 76vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 18px;
+  color: #555555;
+  cursor: pointer;
+  padding: 12px;
+  transition: opacity 0.2s ease;
+}
+
+.lightbox-nav:hover {
+  opacity: 0.5;
+}
+
+.lightbox-nav.prev {
+  left: 0;
+}
+
+.lightbox-nav.next {
+  right: 0;
+}
+
+.lightbox-counter {
+  text-align: center;
+  font-size: 13px;
+  color: #555555;
+  min-height: 20px;
+}
+
+@media (max-width: 768px) {
+  .lightbox {
+    padding: 20px;
+  }
+
+  .lightbox-body img {
+    max-width: 90vw;
+    max-height: 72vh;
+  }
+}
+/* =========================================
+   アコーディオン展開＆自動横スライドギャラリー
+========================================= */
+.item-group {
+  border-bottom: 1px solid #eaeaea;
+}
+
+.item-group .item-row {
+  border-bottom: none;
+}
+
+.item-group.is-open .col-more {
+  display: inline-block;
+  transform: rotate(180deg);
+  transition: transform 0.25s ease;
+}
+
+.item-gallery {
+  display: none;
+  overflow: hidden;
+  padding: 8px 0 28px;
+  width: 100%;
+}
+
+.item-group.is-open .item-gallery {
+  display: block;
+}
+
+.gallery-track {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  animation: autoSlide linear infinite;
+}
+
+.item-gallery:hover .gallery-track {
+  animation-play-state: paused;
+}
+
+.gallery-track img {
+  height: 360px;
+  width: auto;
+  flex-shrink: 0;
+  object-fit: cover;
+  display: block;
+  cursor: zoom-in;
+}
+
+@keyframes autoSlide {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* =========================================
+   写真タップ時のフルサイズ拡大ビュー
+========================================= */
+.photo-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(255, 255, 255, 0.96);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  cursor: zoom-out;
+}
+
+.photo-viewer.is-open {
+  display: flex;
+}
+
+.photo-viewer img {
+  max-width: 95vw;
+  max-height: 92vh;
+  width: auto;
+  height: auto;
+  object-fit: contain; /* 写真の縦横比を一切切り抜かず本来のサイズ比率で表示 */
+  display: block;
+}
+
+.photo-viewer-close {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  background: none;
+  border: none;
+  font-size: 28px;
+  font-weight: 300;
+  color: #111;
+  cursor: pointer;
+  line-height: 1;
+  padding: 8px;
+}
+
+@media (max-width: 768px) {
+  .gallery-track img {
+    height: 240px;
+  }
+
+  .photo-viewer {
+    padding: 12px;
+  }
+
+  .photo-viewer img {
+    max-width: 96vw;
+    max-height: 88vh;
+  }
+}
+/* =========================================
+   YouTubeセクション（アコーディオン再生）
+========================================= */
+.youtube-section {
+  margin-top: 100px; /* Project 10 との隙間を 80px → 140px に広げました（もっと空けたい場合は 160px などに） */
+}
+
+a.youtube-link {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.item-video {
+  display: none;
+  padding: 20px 0 36px;
+}
+
+.item-group.is-open .item-video {
+  display: flex;           /* 中央寄せにするための指定 */
+  justify-content: center; /* 動画プレイヤーを左右の真ん中に配置 */
+}
+
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.video-wrapper iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
 /* フッターのアイコンを横並びにして間隔をあける */
 .site-footer {
   display: flex;
