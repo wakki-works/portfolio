@@ -50,7 +50,7 @@ body {
   text-align: left;
 }
 
-/* Snap と Photo の間の余白（広げたい・狭めたいときはここの数字を変更） */
+/* Snap と Photo の間の余白 */
 .photo-section {
   margin-top: 100px;
 }
@@ -270,17 +270,26 @@ body {
     display: none;
   }
 
-  /* Snap は左右の幅を揃えて Title をど真ん中、YouTube ロゴを一番右端に配置 */
+  /* Snap は左右の要素に影響されず Title を画面の完全な中央に配置 */
   .snap-section .item-row {
-    grid-template-columns: 56px 1fr 56px;
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0;
   }
 
   .snap-section .col-title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
     text-align: center;
+    white-space: nowrap;
   }
 
   .snap-section .youtube-icon {
     display: inline-flex;
+    align-items: center;
     justify-content: flex-end;
   }
 
