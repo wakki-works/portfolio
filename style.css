@@ -6,7 +6,7 @@
 
 body {
   background-color: #ffffff;
-  color: #111111;
+  color: #555555;
   font-family: "Italiana", "Noto Sans JP", serif;
   font-size: 14px;
   font-weight: 400;
@@ -35,7 +35,7 @@ body {
   font-weight: 700;
   line-height: 1.05;
   letter-spacing: 0.03em;
-  color: #111111;
+  color: #555555;
 }
 
 /* カテゴリー見出し（30px / Italiana / 左寄せ） */
@@ -84,9 +84,17 @@ body {
   text-align: right;
 }
 
-/* Snap のレイアウト（PC・iPadでも YouTube ロゴを一番右端に配置） */
+/* Snap のレイアウト（上下の線の真ん中に揃えつつ、YouTube ロゴを一番右端に配置） */
 .snap-section .item-row {
   grid-template-columns: 45px 1fr 56px;
+  min-height: 48px;
+}
+
+.snap-section .col-num,
+.snap-section .col-title {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
 }
 
 .snap-section .youtube-icon {
@@ -270,21 +278,9 @@ body {
     display: none;
   }
 
-  /* Snap は左右の要素に影響されず Title を画面の完全な中央に配置 */
+  /* Snap はスマホでも左寄せのまま、YouTube ロゴを右端に配置 */
   .snap-section .item-row {
-    position: relative;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0;
-  }
-
-  .snap-section .col-title {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    text-align: center;
-    white-space: nowrap;
+    grid-template-columns: 36px 1fr 56px;
   }
 
   .snap-section .youtube-icon {
