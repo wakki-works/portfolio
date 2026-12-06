@@ -19,8 +19,30 @@
       <h1 class="site-title">wakki works</h1>
     </header>
 
-    <!-- Photo（30px / Italiana / 左寄せ）＆ 01〜10リスト -->
-    <section class="archive-section">
+    <!-- 1. Snap（上・行クリックで写真が右へ流れ、YouTubeロゴクリックでYouTubeへ飛ぶ） -->
+    <section class="archive-section snap-section">
+      <h2 class="section-label">Snap</h2>
+
+      <div class="archive-list">
+        <div class="item-group">
+          <div class="item-row" data-images="" data-direction="right">
+            <span class="col-num">01</span>
+            <span class="col-title">Title</span>
+            <a href="https://youtu.be/CiJGQNbLK-I" target="_blank" rel="noopener noreferrer" class="col-cat youtube-icon" aria-label="YouTube" onclick="event.stopPropagation();">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="4" ry="4"></rect>
+                <polygon points="10 9 15 12 10 15 10 9"></polygon>
+              </svg>
+            </a>
+            <span class="col-more"></span>
+          </div>
+          <div class="item-gallery"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Photo（下・01〜10リスト） -->
+    <section class="archive-section photo-section">
       <h2 class="section-label">Photo</h2>
 
       <div class="archive-list">
@@ -127,34 +149,19 @@
       </div>
     </section>
 
-    <!-- YouTube（クリックするとYouTubeのリンクに直接飛ぶ） -->
-    <section class="archive-section youtube-section">
-      <h2 class="section-label">Snap</h2>
-
-      <div class="archive-list">
-        <div class="item-group">
-          <a href="https://youtu.be/CiJGQNbLK-I" target="_blank" rel="noopener noreferrer" class="item-row youtube-link">
-            <span class="col-num">01</span>
-            <span class="col-title">Title</span>
-            <span class="col-cat youtube-icon" aria-label="YouTube">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="4" width="20" height="16" rx="4" ry="4"></rect>
-                <polygon points="10 9 15 12 10 15 10 9"></polygon>
-              </svg>
-            </span>
-            <span class="col-more">↗</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- フッター（Instagramアイコンリンク） -->
+    <!-- フッター（Instagram ＋ YouTube アイコンリンク） -->
     <footer class="site-footer">
       <a href="https://www.instagram.com/he_is_wakki/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-link">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
           <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
           <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
           <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+      </a>
+      <a href="https://youtube.com/@he_is_wakki?si=nC5_19aepOOhOWg1" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="social-link">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="4" width="20" height="16" rx="4" ry="4"></rect>
+          <polygon points="10 9 15 12 10 15 10 9"></polygon>
         </svg>
       </a>
     </footer>
@@ -218,6 +225,9 @@
         if (!gallery.hasChildNodes()) {
           const track = document.createElement('div');
           track.className = 'gallery-track';
+          if (row.dataset.direction === 'right') {
+            track.classList.add('scroll-right');
+          }
 
           let loopImages = [...images];
           while (loopImages.length < 4) {
