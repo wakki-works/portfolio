@@ -327,6 +327,9 @@ body {
   line-height: 1;
   padding: 8px;
 }
+.photo-section {
+  margin-top: 100px;
+}
 
 @media (max-width: 768px) {
   .gallery-track img {
@@ -346,7 +349,7 @@ body {
    YouTubeセクション（アコーディオン再生）
 ========================================= */
 .youtube-section {
-  margin-top: 100px; /* Project 10 との隙間を 80px → 140px に広げました（もっと空けたい場合は 160px などに） */
+  margin-top: 60px; /* Project 10 との隙間を 80px → 140px に広げました（もっと空けたい場合は 160px などに） */
 }
 
 a.youtube-link {
