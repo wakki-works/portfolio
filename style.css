@@ -60,7 +60,7 @@ body {
   border-top: 1px solid #eeeeee;
 }
 
-/* 1行の横並びレイアウト（4列：番号・タイトル・Category/YouTube・⌵） */
+/* 1行の横並びレイアウト（Photo用 4列：番号・タイトル・Category・⌵） */
 .item-row {
   display: grid;
   grid-template-columns: 45px 2.5fr 1.5fr 56px;
@@ -84,12 +84,21 @@ body {
   text-align: right;
 }
 
-/* Snap の YouTube アイコンリンク */
-.youtube-icon {
+/* Snap のレイアウト（PC・iPadでも YouTube ロゴを一番右端に配置） */
+.snap-section .item-row {
+  grid-template-columns: 45px 1fr 56px;
+}
+
+.snap-section .youtube-icon {
   display: inline-flex;
   align-items: center;
+  justify-content: flex-end;
   color: #555555;
   text-decoration: none;
+}
+
+.snap-section .col-more {
+  display: none;
 }
 
 /* =========================================
@@ -261,10 +270,22 @@ body {
     display: none;
   }
 
-  /* Snap の YouTube ロゴはスマホでも右端に表示する */
+  /* Snap は左右の幅を揃えて Title をど真ん中、YouTube ロゴを一番右端に配置 */
+  .snap-section .item-row {
+    grid-template-columns: 56px 1fr 56px;
+  }
+
+  .snap-section .col-title {
+    text-align: center;
+  }
+
   .snap-section .youtube-icon {
     display: inline-flex;
     justify-content: flex-end;
+  }
+
+  .snap-section .col-more {
+    display: none;
   }
 
   .gallery-track img {
